@@ -93,7 +93,7 @@ def classify(j):
     if re.search(r"senior|manager|lead", j["level"], re.I) and not re.search(r"entry|junior", j["level"], re.I): return None
     if re.search(JUNIOR, t + " " + j["level"], re.I): return "Entry-level / intern"
     years = re.search(r"\b([3-9]|1\d)\s*\+?\s*(-\s*\d+\s*)?years", j["desc"], re.I)
-    if re.search(FRONT, t, re.I) and not years: return "Not stated (check requirements)"
+    if not years: return "Not stated (check requirements)"
     return None
 
 def keys(j):
